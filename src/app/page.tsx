@@ -1,103 +1,92 @@
-import Image from "next/image";
+ "use client";
+import { useState } from "react";
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  const [theme, setTheme] = useState("light");
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+  // Backgrounds for themes
+  const themes: Record<string, string> = {
+    light: "bg-white text-gray-900",
+    dark: "bg-gray-900 text-white",
+    gradient: "bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white",
+  };
+
+  return (
+    <main className={`${themes[theme]} min-h-screen transition-all`}>
+      {/* Navbar */}
+      <header className="p-6 flex justify-between items-center shadow-md">
+        <h1 className="text-2xl font-bold">Library of Shoaib Hassan</h1>
+        <div className="space-x-2">
+          <button
+            onClick={() => setTheme("light")}
+            className="px-3 py-1 rounded bg-gray-200 text-gray-900 hover:scale-105"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            Light
+          </button>
+          <button
+            onClick={() => setTheme("dark")}
+            className="px-3 py-1 rounded bg-gray-700 text-white hover:scale-105"
           >
-            Read our docs
-          </a>
+            Dark
+          </button>
+          <button
+            onClick={() => setTheme("gradient")}
+            className="px-3 py-1 rounded bg-pink-600 text-white hover:scale-105"
+          >
+            Gradient
+          </button>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+      </header>
+
+      {/* Hero Section */}
+      <section className="flex flex-col items-center justify-center text-center py-20 px-6">
+        <h2 className="text-4xl md:text-6xl font-extrabold mb-4">
+          Shoaib Hassan
+        </h2>
+        <p className="text-xl md:text-2xl font-medium mb-6">
+          Specialist in Artificial Intelligence
+        </p>
+        <p className="max-w-2xl text-lg md:text-xl leading-relaxed">
+          Artificial Intelligence (AI) is transforming the world by enabling
+          machines to learn, adapt, and make decisions. From chatbots to
+          self-driving cars, AI is the backbone of modern innovation. Shoaib
+          Hassan explores deep learning, neural networks, and intelligent
+          automation to create smarter digital solutions.
+        </p>
+      </section>
+
+      {/* About AI */}
+      <section className="grid md:grid-cols-3 gap-6 px-6 pb-20">
+        <div className="p-6 rounded-xl shadow-lg bg-opacity-80 backdrop-blur-md bg-white text-gray-900">
+          <h3 className="text-xl font-bold mb-2">🤖 AI & Automation</h3>
+          <p>
+            AI helps automate tasks, improves productivity, and allows
+            businesses to achieve more with less human effort.
+          </p>
+        </div>
+        <div className="p-6 rounded-xl shadow-lg bg-opacity-80 backdrop-blur-md bg-white text-gray-900">
+          <h3 className="text-xl font-bold mb-2">📊 Machine Learning</h3>
+          <p>
+            Machine learning algorithms analyze massive data sets, uncovering
+            patterns and predictions that humans might miss.
+          </p>
+        </div>
+        <div className="p-6 rounded-xl shadow-lg bg-opacity-80 backdrop-blur-md bg-white text-gray-900">
+          <h3 className="text-xl font-bold mb-2">🌐 Future of AI</h3>
+          <p>
+            The future belongs to AI, driving industries like healthcare,
+            finance, robotics, and personalized digital assistants.
+          </p>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-6 text-center border-t">
+        <p className="text-sm">
+          © {new Date().getFullYear()} Shoaib Hassan | Artificial Intelligence
+          Research & Development
+        </p>
       </footer>
-    </div>
+    </main>
   );
 }
